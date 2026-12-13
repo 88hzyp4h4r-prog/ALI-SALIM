@@ -1,0 +1,12 @@
+[
+ {"id":"p01","voice":"TX3LPaxmHKxFdv7VOQHJ","tts":"[nervous] جلست قدامها... وهي ساكتة... وأنا أتعرق!","cap":"جلست قدامها... وهي ساكتة... وأنا أتعرق!"},
+ {"id":"p02","voice":"cgSgspJ2msm6clMCkdW9","tts":"[stern] تأخرت خمس وعشرين دقيقة... وشو هذي البقعة؟","cap":"تأخرت 25 دقيقة... وشو هذي البقعة؟"},
+ {"id":"p03","voice":"TX3LPaxmHKxFdv7VOQHJ","tts":"[panicked] هذي؟! هذي... موضة جديدة! قهوة فاخرة!","cap":"هذي؟! هذي... موضة جديدة! قهوة فاخرة!"},
+ {"id":"p04","voice":"TX3LPaxmHKxFdv7VOQHJ","tts":"[whispers] وهي ترفع حاجبها... وتطالع الساعة...","cap":"وهي ترفع حاجبها... وتطالع الساعة..."},
+ {"id":"p05","voice":"cgSgspJ2msm6clMCkdW9","tts":"[dramatic] أنا بعد... تأخرت.","cap":"أنا بعد... تأخرت."},
+ {"id":"p06","voice":"TX3LPaxmHKxFdv7VOQHJ","tts":"[shocked] شو؟! إنتي؟!","cap":"شو؟! إنتي؟!"},
+ {"id":"p07","voice":"cgSgspJ2msm6clMCkdW9","tts":"[laughs] المنبه ما دق عندي بعد! بس وصلت قبلك بخمس دقايق!","cap":"المنبه ما دق عندي بعد! بس وصلت قبلك بخمس دقايق!"},
+ {"id":"p08","voice":"TX3LPaxmHKxFdv7VOQHJ","tts":"[relieved] [laughs] يعني كلنا نايمين؟!","cap":"يعني كلنا نايمين؟!"},
+ {"id":"p09","voice":"cgSgspJ2msm6clMCkdW9","tts":"[laughing] وبعد المفاتيح... كانت في الثلاجة!","cap":"وبعد المفاتيح... كانت في الثلاجة!"},
+ {"id":"p10","voice":"TX3LPaxmHKxFdv7VOQHJ","tts":"[excited] رسلوها لصاحبكم اللي ينسى المفاتيح!","cap":"رسلوها لصاحبكم اللي ينسى المفاتيح!"}
+]

@@ -159,7 +159,8 @@ function woman(o) {
   g += `<path d="M-92,-30 C-92,-130 -20,-140 10,-136 C70,-130 96,-90 92,-30 C80,-80 40,-92 -10,-92 C-50,-90 -80,-70 -92,-30Z" fill="#17120f" stroke="${C.line}" stroke-width="3"/>`;
   const eo = clamp(eye, 0, 1.4);
   for (const ex of [-36, 36]) {
-    if (eo < .12) g += `<path d="M${ex - 17},-4 Q${ex},6 ${ex + 17},-4" stroke="${C.line}" stroke-width="4" fill="none"/>`;
+    if (o.happy) g += `<path d="M${ex - 18},-2 Q${ex},-20 ${ex + 18},-2" stroke="${C.line}" stroke-width="6" fill="none"/>`;
+    else if (eo < .12) g += `<path d="M${ex - 17},-4 Q${ex},6 ${ex + 17},-4" stroke="${C.line}" stroke-width="4" fill="none"/>`;
     else {
       const ry = 14 * eo;
       g += `<ellipse cx="${ex}" cy="-4" rx="19" ry="${ry.toFixed(1)}" fill="#fff" stroke="${C.line}" stroke-width="3"/><circle cx="${(ex + lx * 7).toFixed(1)}" cy="${(-4 + ly * 5).toFixed(1)}" r="9" fill="#3a2418"/><circle cx="${(ex + lx * 7 + 3).toFixed(1)}" cy="${(-7 + ly * 3).toFixed(1)}" r="2.5" fill="#fff"/>`;
@@ -602,7 +603,7 @@ const SCENES = {
       [1.75, 9, (v, kk) => {
         let g = `<rect x="-300" y="-300" width="1140" height="1700" fill="#0f0f14"/>`;
         const a = ease(pulse(v, 0, .3));
-        g += `<g transform="translate(270,${470 - (1 - a) * 30})" opacity="${a}">${instaGlyph(0, -120, 4.2, '#e1306c')}<text x="0" y="40" font-family="DejaVu Sans" font-weight="bold" font-size="46" fill="#fff" text-anchor="middle">@SHK.ESS</text></g>`;
+        g += `<g transform="translate(270,${470 - (1 - a) * 30})" opacity="${a}"><text x="0" y="0" font-size="150" text-anchor="middle">🔑</text></g>`;
         const b = ease(pulse(v, .15, .5));
         g += `<text x="270" y="${690 + (1 - b) * 20}" font-family="DejaVu Sans" font-weight="bold" font-size="46" fill="#fff" text-anchor="middle" direction="rtl" opacity="${b}">يتبع... الجزء الثاني</text>`;
         g += `<text x="270" y="780" font-family="DejaVu Sans" font-size="28" fill="#ffe27a" text-anchor="middle" direction="rtl" opacity="${pulse(v, .5, .8)}">⏰ رسلها لصاحبك اللي دايم متأخر</text>`;
@@ -620,9 +621,8 @@ function frameSvg(t) {
   if (fi >= 0) { const e = sc.env, a = e[Math.min(e.length - 1, fi)] || 0, b = e[Math.max(0, fi - 1)] || 0, c = e[Math.min(e.length - 1, fi + 1)] || 0; m = Math.min(1, (a * .6 + b * .2 + c * .2) * 1.05); }
   let inner = SCENES[sc.id](u, k, m);
   let out = inner;
-  if (!(sc.id === 's12' && u > 1.75)) out += `<g opacity=".9">${instaGlyph(486, 66, 1.05)}<text x="486" y="102" font-family="DejaVu Sans" font-weight="bold" font-size="14" fill="#fff" text-anchor="middle" style="paint-order:stroke" stroke="#000" stroke-width="3">@SHK.ESS</text></g>`;
-  if (!(sc.id === 's12' && u > 1.8)) out += captionSvg(sc, u);
-  if (i === 0 && u < 3.4) {
+    if (!((sc.id === 's12' && u > 1.8) || (sc.id === 'p10' && u > 1.7))) out += captionSvg(sc, u);
+  if (sc.id === 's01' && u < 3.4) {
     const ha = u < .2 ? u / .2 : 1;
     out += `<g opacity="${ha}" transform="translate(270,120)" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" direction="rtl"><rect x="-250" y="-46" width="500" height="92" rx="20" fill="#000" opacity=".6"/><text x="0" y="12" font-size="29" fill="#ffe27a">موعد 10:00... والساعة 9:40</text></g>`;
   }
