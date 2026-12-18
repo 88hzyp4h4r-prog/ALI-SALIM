@@ -53,6 +53,11 @@ function build(it){
   const card=roundedCard(cw,ch,34,40,0xd62828);g.add(card);
   const ts=textStack(it.l1,86,'#ffffff','#7a0d0d',null,0,1);ts.children.forEach(c=>c.position.z+=30);ts.position.z=26;g.add(ts);
   g.userData={y:it.kind==='lt'?600:640,sw:0.22,base:Math.min(1,960/cw)};
+  if(it.l3){
+   const t3=tex(it.l3,42,'#ffffff',null,0);
+   const pill3=roundedCard(t3.w+80,92,42,22,0xff2d2d);pill3.position.set(0,-262,-10);g.add(pill3);
+   const ts3=textStack(it.l3,42,'#ffffff','#600',null,0,1);ts3.position.set(0,-262,22);g.add(ts3);
+  }
   if(it.l2){
    const t2=tex(it.l2,44,'#ffffff',null,0);
    const pill=roundedCard(t2.w+80,84,40,22,0x161616);pill.position.set(0,-135,-10);g.add(pill);
