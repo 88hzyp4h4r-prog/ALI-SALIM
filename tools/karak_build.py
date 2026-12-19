@@ -26,7 +26,7 @@ SC=[(1.14,'IMG_9980.MOV',0.0,1,0.72),(3.02,'IMG_9981.MOV',0.2,1,1),(4.80,'IMG_99
 (7.64,'IMG_9975.MOV',2.2,1,1),(9.40,'IMG_9976.MOV',1.2,-1,1),
 (10.74,'IMG_9989.MOV',2.9,1,1),(11.46,'IMG_9990.MOV',0.3,1,1),(12.52,'IMG_9991.MOV',3.6,1,1),(13.66,'IMG_9991.MOV',9.8,-1,1),
 (15.36,'IMG_9983.MOV',0.2,1,1),(16.12,'IMG_9984.MOV',4.2,1,1),(17.04,'IMG_9985.MOV',3.0,1,1),(18.18,'IMG_9985.MOV',12.0,-1,1),(19.38,'IMG_9986.MOV',2.6,1,1),
-(21.04,'IMG_9981.MOV',0.0,-1,0.9),(22.86,'IMG_9980.MOV',0.0,1,0.9),(24.68,'IMG_9981.MOV',0.4,1,0.8),(26.04,'IMG_9980.MOV',0.2,-1,0.9),
+(21.04,'IMG_9982.MOV',0.0,1,1),(22.86,'IMG_9980.MOV',0.0,1,0.9),(24.68,'IMG_9981.MOV',0.4,1,0.8),(26.04,'IMG_9980.MOV',0.2,-1,0.9),
 (27.38,'IMG_9987.MOV',24.0,-1,1),(28.48,'IMG_9988.MOV',8.0,1,1),(29.86,'IMG_9991.MOV',3.6,-1,1),
 (31.16,'IMG_9981.MOV',0.0,-1,0.9),(33.24,'IMG_9980.MOV',0.0,-1,0.65)]
 FLASH=()
@@ -50,7 +50,7 @@ subprocess.run(['python3','-I',SFX,OUT+'/events.json',OUT+'/sfx.wav',f'{TOTAL:.2
 # ---- 5) captions (ASS)
 W_=words
 def CHK(a,b,text): return (text,W_[a]['s'],W_[b]['e'])
-CH=[CHK(0,2,"وصبّي لي يا"),CHK(3,5,"أم زعفر الدلة،"),CHK(6,8,"أيوه، كاتبين شعر"),CHK(9,11,"على كوب الكرك،"),CHK(12,15,"فقلت لازم أجرب أكلهم،"),
+CH=[CHK(0,2,"صُبّ لي يا"),CHK(3,5,"مزعفر الدلة،"),CHK(6,8,"أيوه، كاتبين شعر"),CHK(9,11,"على كوب الكرك،"),CHK(12,15,"فقلت لازم أجرب أكلهم،"),
 CHK(16,19,"وهذا من كرك مضبوط"),CHK(20,21,"فرع المعبيلة."),CHK(22,24,"جربت زنجر عربي"),CHK(25,26,"حشوته مليانة"),CHK(27,31,"وطعمه لذيذ من أول لقمة."),
 CHK(32,34,"وبعد جربت المطافي،"),CHK(35,38,"شوفوا الحجم وترا يشبع"),CHK(39,40,"وطعمه لذيذ."),CHK(41,44,"وآخر شي الكرك نفسه"),CHK(45,46,"موزون ولذيذ."),
 CHK(47,49,"والحين فهمت ليش"),CHK(50,52,"كاتبين عليه شعر،"),CHK(53,56,"وعندهم المنيو كبير ومتنوع."),CHK(57,59,"والحين أرسل المقطع"),CHK(60,64,"لربيعك اللي مدمن كرك.")]
@@ -60,7 +60,7 @@ def ts(t):
 def rtl(txt): return '\u202b'+txt+'\u202c'
 ass=["[Script Info]","ScriptType: v4.00+",f"PlayResX: {W}",f"PlayResY: {H}","WrapStyle: 2","ScaledBorderAndShadow: yes","",
 "[V4+ Styles]","Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
-"Style: Cap,Zain,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,2.5,2,2,80,80,430,1",
+"Style: Cap,Zain Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0,0,1,2.5,2,2,80,80,430,1",
 "Style: Tag,Noto Kufi Arabic,58,&H00FFFFFF,&H00FFFFFF,&H00221AC8,&H00221AC8,-1,0,0,0,100,100,0,0,3,14,0,8,60,60,230,1",
 "Style: Hook,Noto Kufi Arabic,100,&H0036C8FF,&H0036C8FF,&H00101010,&H96000000,-1,0,0,0,100,100,0,0,1,8,3,8,60,60,300,1",
 "","[Events]","Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"]
