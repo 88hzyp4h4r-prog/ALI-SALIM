@@ -60,7 +60,7 @@ def ts(t):
 def rtl(txt): return '\u202b'+txt+'\u202c'
 ass=["[Script Info]","ScriptType: v4.00+",f"PlayResX: {W}",f"PlayResY: {H}","WrapStyle: 2","ScaledBorderAndShadow: yes","",
 "[V4+ Styles]","Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
-"Style: Cap,Noto Sans Arabic,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0,0,1,2.5,2,2,80,80,430,1",
+"Style: Cap,Zain,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,2.5,2,2,80,80,430,1",
 "Style: Tag,Noto Kufi Arabic,58,&H00FFFFFF,&H00FFFFFF,&H00221AC8,&H00221AC8,-1,0,0,0,100,100,0,0,3,14,0,8,60,60,230,1",
 "Style: Hook,Noto Kufi Arabic,100,&H0036C8FF,&H0036C8FF,&H00101010,&H96000000,-1,0,0,0,100,100,0,0,1,8,3,8,60,60,300,1",
 "","[Events]","Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"]
@@ -93,7 +93,7 @@ for i,s in enumerate(scenes):
               f"crop={W}:{H},tpad=stop_mode=clone:stop_duration=2,trim=duration={D:.3f},"
               "eq=brightness=0.05:contrast=1.1:saturation=1.12:gamma=0.92,"
               "colorbalance=rs=0.02:gs=0.0:bs=-0.03:rh=0.03:bh=-0.04,unsharp=5:5:0.6,setsar=1"+(",fade=t=in:st=0:d=0.1:color=white" if i in FLASH else "")+f"[c{i}]")
-fc.append(''.join(f'[c{i}]' for i in range(n))+f"concat=n={n}:v=1:a=0,vignette=PI/5,format=gbrp[vg];[{n+3}:v]format=gbrp[ef];[vg][ef]blend=all_mode=screen:all_opacity=0.6:shortest=1,format=yuv420p,fade=t=out:st={TOTAL-0.35:.2f}:d=0.35,ass={OUT}/caps.ass:fontsdir=/usr/share/fonts/truetype/noto[vid]")
+fc.append(''.join(f'[c{i}]' for i in range(n))+f"concat=n={n}:v=1:a=0,vignette=PI/5,format=gbrp[vg];[{n+3}:v]format=gbrp[ef];[vg][ef]blend=all_mode=screen:all_opacity=0.6:shortest=1,format=yuv420p,fade=t=out:st={TOTAL-0.35:.2f}:d=0.35,ass={OUT}/caps.ass:fontsdir=/tmp/claude-0/s/139049810703/scratchpad/zainfont/ttf[vid]")
 fc.append(f"[{n}:a][{n+1}:a][{n+2}:a][{n+4}:a]amix=inputs=4:normalize=0:weights='1 1 0.9 1.1',loudnorm=I=-14:TP=-1.5:LRA=9,afade=t=out:st={TOTAL-0.3:.2f}:d=0.3[aud]")
 cmd+=['-filter_complex',';'.join(fc),'-map','[vid]','-map','[aud]','-t',f'{TOTAL:.3f}','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-r',str(FPS),'-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',OUT+'/karak.mp4']
 subprocess.run(cmd,check=True)
