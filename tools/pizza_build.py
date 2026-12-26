@@ -23,7 +23,7 @@ def nt(t):
 TAIL=0.8; TOTAL=VOICE_LEN+TAIL
 # ---- 2) scenes: (old start time of first word, clip, src_in, zoom_dir)
 SC=[(0.50,'IMG_6609.MOV',0.0,1,0.9),(2.48,'IMG_6612.MOV',0.3,1,1),(4.36,'IMG_0210.MOV',0.0,1,1),
-(5.48,'IMG_6606.MOV',2.2,1,1),(7.02,'IMG_6607.MOV',4.6,1,1),
+(5.48,'IMG_6602.MOV',2.1,1,1),(7.02,'IMG_6609.MOV',3.6,1,1),
 (7.96,'IMG_6616.MOV',0.0,1,1),(9.14,'IMG_0217.MOV',4.0,1,1),(10.68,'IMG_0212.MOV',0.0,1,1),
 (12.34,'IMG_0214.MOV',1.0,1,1),(13.92,'IMG_0214.MOV',3.5,-1,1),
 (15.42,'IMG_0216.MOV',2.0,1,1),(17.18,'IMG_0217.MOV',8.0,-1,1),(19.00,'IMG_0218.MOV',7.5,1,1),(20.98,'IMG_0215.MOV',0.5,-1,1),
@@ -96,8 +96,8 @@ n=len(scenes);fc=[]
 for i,s in enumerate(scenes):
     D=s['dur']; zexp=f"1+0.07*t/{D:.3f}" if s['z']>0 else f"1.07-0.07*t/{D:.3f}"
     fc.append(f"[{i}:v]fps={FPS},setpts=(PTS-STARTPTS)/{s['sp']},scale=w='{W}*({zexp})':h=-2:eval=frame:flags=bicubic,"
-              f"crop={W}:{H},tpad=stop_mode=clone:stop_duration=2,trim=duration={D:.3f},"
-              "eq=brightness=0.02:contrast=1.1:saturation=1.12:gamma=0.96,"
+              f"crop={W}:{H},tpad=stop_mode=clone:stop_duration=2,trim=duration={D:.3f},"+
+              ("eq=brightness=0.08:contrast=1.08:saturation=1.1:gamma=0.8," if s["clip"] in ("IMG_6602.MOV","IMG_6609.MOV") and s["src"]>2 else "eq=brightness=0.02:contrast=1.1:saturation=1.12:gamma=0.96,")+
               "colorbalance=rs=0.02:gs=0.0:bs=-0.03:rh=0.03:bh=-0.04,unsharp=5:5:0.6,setsar=1"+(",fade=t=in:st=0:d=0.1:color=white" if i in FLASH else "")+f"[c{i}]")
 fc.append(''.join(f'[c{i}]' for i in range(n))+f"concat=n={n}:v=1:a=0,vignette=PI/5,format=gbrp[vg];[{n+3}:v]format=gbrp[ef];[vg][ef]blend=all_mode=screen:all_opacity=0.6:shortest=1,format=yuv420p,fade=t=out:st={TOTAL-0.35:.2f}:d=0.35,format=rgba[bv];[bv][{n+5}:v]overlay=format=auto,format=yuv420p,ass={OUT}/caps.ass:fontsdir=/tmp/claude-0/s/139049810703/scratchpad/zainfont/ttf[vid]")
 fc.append(f"[{n}:a][{n+1}:a][{n+2}:a][{n+4}:a]amix=inputs=4:normalize=0:weights='1 1 0.9 1.1',loudnorm=I=-14:TP=-1.5:LRA=9,afade=t=out:st={TOTAL-0.3:.2f}:d=0.3[aud]")
